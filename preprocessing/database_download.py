@@ -8,9 +8,7 @@ import os
 
 files_to_download = [
     'title.basics.tsv.gz',
-    'title.crew.tsv.gz',
     'title.episode.tsv.gz',
-    'title.principals.tsv.gz',
     'title.ratings.tsv.gz'
 ]
 
@@ -59,18 +57,22 @@ def database_download():
     print('-------------------------------------------\n')
     for filename in files_to_download:
 
+        # Removing the old .tsv file
+        if os.path.isfile(filename[:-3]):
+            os.remove(filename[:-3])    
+
         filename = FILE_IMDB_PATH + filename
         print(f' - Extracting {filename[:-3]}...')
 
         # Extracting the .tsv file from the .gz
         with gzip.open(filename, 'rb') as f_in:
-            with open(filename[:-3] + '', 'wb') as f_out:
+            with open(filename[:-3], 'wb') as f_out:
                 shutil.copyfileobj(f_in, f_out)
 
         # Removing the .gz file
         os.remove(filename)
 
-    print('\nDone!')
+    print('\nDone!\n')
 
 if __name__ == '__main__':
     database_download()
